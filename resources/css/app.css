@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Lora', Georgia, Cambria, serif;
+
+    --color-forest: #244B3A;
+    --color-forest-dark: #1A382B;
+    --color-sage: #8FAE91;
+    --color-sage-dark: #3E6250;
+    --color-sand: #D9C5A1;
+    --color-sand-soft: #F2EDE3;
+    --color-terracotta: #B45309;
+    --color-terracotta-dark: #92400E;
+    --color-canvas: #F7F8F4;
+    --color-ink: #26332C;
+    --color-ink-muted: #5A6860;
+    --color-line: #E2E5DC;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, .font-heading {
+        font-family: var(--font-heading);
+    }
+
+    a, button, summary, [role="button"], select {
+        cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+        outline: 2px solid #244B3A;
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .field-input {
+        @apply mt-1.5 block w-full rounded-xl border border-[#D8DDD2] bg-white px-3.5 py-2.5 text-sm text-[#26332C] placeholder:text-[#84928A] transition-colors focus:border-[#244B3A] focus:ring-2 focus:ring-[#244B3A]/15 focus:outline-none;
+    }
+
+    .field-label {
+        @apply block text-sm font-medium text-[#26332C];
+    }
+
+    .skeleton {
+        @apply animate-pulse rounded-xl bg-[#E7EAE2];
+    }
+}
+
+dialog::backdrop {
+    background: rgba(26, 40, 33, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

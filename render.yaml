@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: siram-tumbuh-customer-web
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "Siram Tumbuh - Mitra Rizki"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: file
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: SIRAM_API_URL
+        sync: false
+      - key: SIRAM_BACKEND_URL
+        sync: false
+      - key: SIRAM_API_KEY
+        value: MitraRizkiSecureApiKey2026
+      - key: SIRAM_API_TIMEOUT
+        value: "20"

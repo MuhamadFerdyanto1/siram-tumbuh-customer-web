@@ -8,14 +8,42 @@ use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
+    // shortcut: static portfolio links override GET /api/testimonials; switch back to API once backend testimonials store these URLs
+    private const PORTFOLIO_LINKS = [
+        [
+            'title'     => 'Dokumentasi Taman Tropis Mitra Rizki #1',
+            'ig_url'    => 'https://www.instagram.com/reel/Dgo8PaaSwik/?gwpx=bmgxMnZ3Yng4MHF4',
+            'embed_url' => 'https://www.instagram.com/reel/Dgo8PaaSwik/embed/',
+        ],
+        [
+            'title'     => 'Dokumentasi Taman Tropis Mitra Rizki #2',
+            'ig_url'    => 'https://www.instagram.com/reel/Dg7iCJFSaiZ/?knvt=MW9qNzYxbmxudTh0bQ==',
+            'embed_url' => 'https://www.instagram.com/reel/Dg7iCJFSaiZ/embed/',
+        ],
+        [
+            'title'     => 'Hasil Pengerjaan Lanskap Mitra Rizki #1',
+            'ig_url'    => 'https://vt.tiktok.com/ZSGxSnvQ4/',
+            'embed_url' => 'https://www.tiktok.com/player/v1/7718373259745479942?music_info=1&description=1',
+        ],
+        [
+            'title'     => 'Hasil Pengerjaan Lanskap Mitra Rizki #2',
+            'ig_url'    => 'https://vt.tiktok.com/ZSGxAXjQC/',
+            'embed_url' => 'https://www.tiktok.com/player/v1/7719507271113346325?music_info=1&description=1',
+        ],
+        [
+            'title'     => 'Hasil Pengerjaan Lanskap Mitra Rizki #3',
+            'ig_url'    => 'https://vt.tiktok.com/ZSGxAV1EA/',
+            'embed_url' => 'https://www.tiktok.com/player/v1/7719407178183904532?music_info=1&description=1',
+        ],
+    ];
+
     public function __construct(private SiramApiClient $api) {}
 
     public function index()
     {
-        $promos       = $this->cachedPublicGet('siram_pub_promos', 'promos', 120);
-        $themes       = $this->cachedPublicGet('siram_pub_themes', 'spk/themes', 120);
-        $packages     = $this->cachedPublicGet('siram_pub_packages', 'packages', 120);
-        $testimonials = $this->cachedPublicGet('siram_pub_testimonials', 'testimonials', 180);
+        $promos   = $this->cachedPublicGet('siram_pub_promos', 'promos', 120);
+        $themes   = $this->cachedPublicGet('siram_pub_themes', 'spk/themes', 120);
+        $packages = $this->cachedPublicGet('siram_pub_packages', 'packages', 120);
 
         $apiOffline = !$themes['ok'] && !$packages['ok'] && $themes['status'] === 503;
 
@@ -23,7 +51,7 @@ class HomeController extends Controller
             'promos'          => is_array($promos['data']) ? array_slice($promos['data'], 0, 3) : [],
             'themes'          => is_array($themes['data']) ? $themes['data'] : [],
             'packages'        => is_array($packages['data']) ? array_slice($packages['data'], 0, 6) : [],
-            'testimonials'    => is_array($testimonials['data']) ? array_slice($testimonials['data'], 0, 4) : [],
+            'testimonials'    => self::PORTFOLIO_LINKS,
             'savedThemeCodes' => $this->savedThemeCodes(),
             'apiOffline'      => $apiOffline,
             'api'             => $this->api,

@@ -247,22 +247,73 @@
             </section>
         @endif
 
-        {{-- Galeri Portofolio Lapangan --}}
+        {{-- Galeri Portofolio Lapangan (Instagram & TikTok Mitra Rizki) --}}
         @if (!empty($testimonials))
             <section aria-labelledby="testi-heading">
-                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#3E6250]">Portofolio Aktual</p>
-                <h2 id="testi-heading" class="mt-1 font-heading text-2xl font-semibold text-[#26332C] sm:text-3xl">Hasil Pengerjaan Mitra Rizki</h2>
-                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#3E6250]">Portofolio Aktual &middot; Instagram &amp; TikTok</p>
+                        <h2 id="testi-heading" class="mt-1 font-heading text-2xl font-semibold text-[#26332C] sm:text-3xl">Hasil Pengerjaan Mitra Rizki</h2>
+                    </div>
+                </div>
+                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($testimonials as $testi)
+                        @php
+                            $socialUrl = trim((string) ($testi['ig_url'] ?? ''));
+                            $embedUrl  = trim((string) ($testi['embed_url'] ?? ''));
+                            $lowerUrl  = strtolower($socialUrl);
+                            $isTikTok  = str_contains($lowerUrl, 'tiktok.com');
+                            $isIg      = str_contains($lowerUrl, 'instagram.com') || str_contains($lowerUrl, 'instagr.am');
+                            $platformLabel = $isTikTok ? 'TikTok' : ($isIg ? 'Instagram' : 'Portofolio');
+                            $platformBadge = $isTikTok
+                                ? 'bg-[#111827]/90 text-white'
+                                : ($isIg ? 'bg-gradient-to-r from-[#C13584] to-[#E1306C] text-white' : 'bg-[#244B3A]/90 text-white');
+                            $ctaText = $isTikTok ? 'Tonton di TikTok' : ($isIg ? 'Lihat di Instagram' : 'Lihat Dokumentasi');
+                            $rawThumb = trim((string) ($testi['thumbnail_url'] ?? ''));
+                            $thumbSrc = $rawThumb === ''
+                                ? null
+                                : (str_starts_with($rawThumb, '/images/') ? asset(ltrim($rawThumb, '/')) : $api->mediaUrl($rawThumb));
+                        @endphp
                         <x-card padding="p-0 overflow-hidden flex flex-col" :hover="true">
-                            @if (!empty($testi['thumbnail_url']))
-                                <img src="{{ $api->mediaUrl($testi['thumbnail_url']) }}" alt="{{ $testi['title'] ?? 'Portofolio' }}" class="aspect-[4/3] w-full object-cover" loading="lazy">
+                            @if ($embedUrl !== '')
+                                <div class="relative h-[520px] w-full overflow-hidden bg-[#E7EAE2]">
+                                    <iframe
+                                        src="{{ $embedUrl }}"
+                                        title="{{ $testi['title'] ?? 'Video Portofolio Mitra Rizki' }}"
+                                        class="h-full w-full border-0"
+                                        loading="lazy"
+                                        allow="encrypted-media; picture-in-picture; fullscreen; web-share"
+                                        allowfullscreen
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                    ></iframe>
+                                </div>
+                            @else
+                                <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#E7EAE2]">
+                                    @if ($socialUrl !== '')
+                                        <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer" class="group block h-full w-full">
+                                            @if ($thumbSrc)
+                                                <img src="{{ $thumbSrc }}" alt="{{ $testi['title'] ?? 'Portofolio' }}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" loading="lazy">
+                                            @else
+                                                <div class="flex h-full w-full items-center justify-center bg-[#244B3A]/10 text-xs font-semibold text-[#244B3A]">{{ $platformLabel }} Mitra Rizki</div>
+                                            @endif
+                                            <span class="absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-xs {{ $platformBadge }}">{{ $platformLabel }}</span>
+                                        </a>
+                                    @elseif ($thumbSrc)
+                                        <img src="{{ $thumbSrc }}" alt="{{ $testi['title'] ?? 'Portofolio' }}" class="h-full w-full object-cover" loading="lazy">
+                                    @endif
+                                </div>
                             @endif
-                            <div class="p-4">
-                                <h3 class="font-heading text-sm font-semibold text-[#26332C]">{{ $testi['title'] ?? 'Proyek Taman' }}</h3>
-                                @if (!empty($testi['ig_url']))
-                                    <a href="{{ $testi['ig_url'] }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-xs font-semibold text-[#244B3A] hover:underline">
-                                        Lihat dokumentasi &rarr;
+                            <div class="flex flex-1 flex-col p-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-heading text-sm font-semibold text-[#26332C]">{{ $testi['title'] ?? 'Proyek Taman' }}</h3>
+                                    @if ($embedUrl !== '')
+                                        <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold {{ $platformBadge }}">{{ $platformLabel }}</span>
+                                    @endif
+                                </div>
+                                @if ($socialUrl !== '')
+                                    <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#244B3A] hover:underline">
+                                        <span>{{ $ctaText }}</span>
+                                        <span aria-hidden="true">&#8599;</span>
                                     </a>
                                 @endif
                             </div>

@@ -46,6 +46,18 @@ class CustomerWebTest extends TestCase
         $response->assertOk();
         $response->assertSee('Tropical Color Garden');
         $response->assertSee('T01');
+        $response->assertSee('https://www.instagram.com/reel/Dgo8PaaSwik/?gwpx=bmgxMnZ3Yng4MHF4', false);
+        $response->assertSee('https://www.instagram.com/reel/Dg7iCJFSaiZ/?knvt=MW9qNzYxbmxudTh0bQ==', false);
+        $response->assertSee('https://vt.tiktok.com/ZSGxSnvQ4/', false);
+        $response->assertSee('https://vt.tiktok.com/ZSGxAXjQC/', false);
+        $response->assertSee('https://vt.tiktok.com/ZSGxAV1EA/', false);
+        $response->assertSee('https://www.instagram.com/reel/Dgo8PaaSwik/embed/', false);
+        $response->assertSee('https://www.instagram.com/reel/Dg7iCJFSaiZ/embed/', false);
+        $response->assertSee('https://www.tiktok.com/player/v1/7718373259745479942?music_info=1&amp;description=1', false);
+        $response->assertSee('https://www.tiktok.com/player/v1/7719507271113346325?music_info=1&amp;description=1', false);
+        $response->assertSee('https://www.tiktok.com/player/v1/7719407178183904532?music_info=1&amp;description=1', false);
+        $response->assertSee('Lihat di Instagram');
+        $response->assertSee('Tonton di TikTok');
     }
 
     public function test_spk_calculate_displays_ranked_tropical_theme(): void
@@ -431,16 +443,15 @@ class CustomerWebTest extends TestCase
         \Illuminate\Support\Facades\Cache::flush();
 
         Http::fake([
-            '*/api/promos*'       => Http::response(['data' => []], 200),
-            '*/api/spk/themes*'   => Http::response(['data' => []], 200),
-            '*/api/packages*'     => Http::response(['data' => []], 200),
-            '*/api/testimonials*' => Http::response(['data' => []], 200),
+            '*/api/promos*'     => Http::response(['data' => []], 200),
+            '*/api/spk/themes*' => Http::response(['data' => []], 200),
+            '*/api/packages*'   => Http::response(['data' => []], 200),
         ]);
 
         $this->get('/')->assertOk();
         $this->get('/')->assertOk();
 
-        Http::assertSentCount(4);
+        Http::assertSentCount(3);
     }
 
     public function test_login_endpoint_is_rate_limited(): void

@@ -71,11 +71,22 @@ class SiramApiClient
         }
     }
 
+    // shortcut: remap two dead Unsplash photo IDs stored in backend seed data until DB rows are updated
+    private const BROKEN_EXTERNAL_MEDIA_MAP = [
+        'photo-1558904541-efa843a96f0f'    => 'photo-1558904541-efa843a96f01',
+        'photo-1507484467459-0c84bc222237' => 'photo-1598902108854-10e335adac99',
+    ];
+
     public function mediaUrl(?string $path): ?string
     {
         if (!$path) {
             return null;
         }
+        $path = str_replace(
+            array_keys(self::BROKEN_EXTERNAL_MEDIA_MAP),
+            array_values(self::BROKEN_EXTERNAL_MEDIA_MAP),
+            $path
+        );
         $backendPrefix = rtrim($this->backendUrl, '/') . '/';
         if (str_starts_with($path, $backendPrefix)) {
             $path = substr($path, strlen($backendPrefix));
@@ -96,7 +107,7 @@ class SiramApiClient
             'T02' => 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1000&auto=format&fit=crop',
             'T03' => 'https://images.unsplash.com/photo-1592150621744-aca64f48394a?q=80&w=1000&auto=format&fit=crop',
             'T04' => 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?q=80&w=1000&auto=format&fit=crop',
-            'T05' => 'https://images.unsplash.com/photo-1507484467459-0c84bc222237?q=80&w=1000&auto=format&fit=crop',
+            'T05' => 'https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=1000&auto=format&fit=crop',
             'T06' => 'https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1000&auto=format&fit=crop',
             'T07' => 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1000&auto=format&fit=crop',
         ];

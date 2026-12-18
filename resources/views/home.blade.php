@@ -309,22 +309,104 @@
                                 </div>
                             @endif
                             <div class="flex flex-1 flex-col p-4">
-                                <div class="flex items-center justify-between gap-2">
-                                    <h3 class="font-heading text-sm font-semibold text-[#26332C]">{{ $testi['title'] ?? 'Proyek Taman' }}</h3>
+                                <h3 class="flex-1 font-heading text-sm font-semibold text-[#26332C]">{{ $testi['title'] ?? 'Proyek Taman' }}</h3>
+                                <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
                                     @if ($embedUrl !== '')
-                                        <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold {{ $platformBadge }}">{{ $platformLabel }}</span>
+                                        <button
+                                            type="button"
+                                            data-portfolio-trigger
+                                            data-embed-url="{{ $focusUrl }}"
+                                            data-social-url="{{ $socialUrl }}"
+                                            data-title="{{ $testi['title'] ?? 'Video Portofolio Mitra Rizki' }}"
+                                            data-platform="{{ $platformLabel }}"
+                                            data-cta="{{ $ctaText }}"
+                                            class="text-xs font-semibold text-[#244B3A] hover:underline"
+                                        >Putar Fokus</button>
+                                    @endif
+                                    @if ($socialUrl !== '')
+                                        <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-[#5A6860] hover:text-[#244B3A] hover:underline">
+                                            <span>{{ $ctaText }}</span>
+                                            <span aria-hidden="true">&#8599;</span>
+                                        </a>
                                     @endif
                                 </div>
-                                @if ($socialUrl !== '')
-                                    <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#244B3A] hover:underline">
-                                        <span>{{ $ctaText }}</span>
-                                        <span aria-hidden="true">&#8599;</span>
-                                    </a>
-                                @endif
                             </div>
                         </x-card>
                     @endforeach
                 </div>
+
+                {{-- Mode Fokus Video Portofolio --}}
+                <dialog id="portfolio-focus-modal" class="m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[#16221C] p-0 text-white shadow-2xl">
+                    <div class="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+                        <div class="min-w-0">
+                            <p id="portfolio-modal-platform" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9C5A1]">Portofolio</p>
+                            <h3 id="portfolio-modal-title" class="truncate font-heading text-sm font-semibold text-white">Video Portofolio</h3>
+                        </div>
+                        <button type="button" id="portfolio-modal-close" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20" aria-label="Tutup mode fokus">
+                            &#10005;
+                        </button>
+                    </div>
+                    <div class="bg-black">
+                        <iframe
+                            id="portfolio-modal-frame"
+                            src="about:blank"
+                            title="Pemutar Video Portofolio Mitra Rizki"
+                            class="h-[70vh] max-h-[580px] min-h-[420px] w-full border-0"
+                            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+                            allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"
+                        ></iframe>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 text-xs">
+                        <span class="text-[#C5D4CB]">Tekan ESC atau klik luar area untuk tutup</span>
+                        <a id="portfolio-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-[#D9C5A1] hover:underline">Buka Asli &#8599;</a>
+                    </div>
+                </dialog>
+
+                <script>
+                    (function () {
+                        const modal = document.getElementById('portfolio-focus-modal');
+                        const frame = document.getElementById('portfolio-modal-frame');
+                        const titleEl = document.getElementById('portfolio-modal-title');
+                        const platformEl = document.getElementById('portfolio-modal-platform');
+                        const linkEl = document.getElementById('portfolio-modal-link');
+                        const closeBtn = document.getElementById('portfolio-modal-close');
+                        if (!modal || !frame) return;
+
+                        const stopVideo = () => { frame.src = 'about:blank'; };
+
+                        document.querySelectorAll('[data-portfolio-trigger]').forEach((btn) => {
+                            btn.addEventListener('click', () => {
+                                const embedUrl = btn.getAttribute('data-embed-url') || '';
+                                if (!embedUrl.startsWith('https://www.instagram.com/') && !embedUrl.startsWith('https://www.tiktok.com/')) {
+                                    return;
+                                }
+                                titleEl.textContent = btn.getAttribute('data-title') || 'Video Portofolio';
+                                platformEl.textContent = btn.getAttribute('data-platform') || 'Portofolio';
+                                const socialUrl = btn.getAttribute('data-social-url') || '';
+                                if (socialUrl) {
+                                    linkEl.href = socialUrl;
+                                    linkEl.textContent = (btn.getAttribute('data-cta') || 'Buka Asli') + ' ↗';
+                                    linkEl.classList.remove('hidden');
+                                } else {
+                                    linkEl.classList.add('hidden');
+                                }
+                                frame.src = embedUrl;
+                                if (typeof modal.showModal === 'function') {
+                                    modal.showModal();
+                                } else {
+                                    modal.setAttribute('open', 'open');
+                                }
+                            });
+                        });
+
+                        closeBtn?.addEventListener('click', () => modal.close());
+                        modal.addEventListener('click', (e) => {
+                            if (e.target === modal) modal.close();
+                        });
+                        modal.addEventListener('close', stopVideo);
+                    })();
+                </script>
             </section>
         @endif
 

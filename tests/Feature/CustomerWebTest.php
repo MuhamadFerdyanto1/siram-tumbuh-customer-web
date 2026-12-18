@@ -62,6 +62,8 @@ class CustomerWebTest extends TestCase
         $response->assertSee('https://www.tiktok.com/@tukang_taman_pontianak?_r=1&amp;_t=ZS-9CJevi2vOho', false);
         $response->assertSee('images/logo-siramtumbuh.svg', false);
         $response->assertSee('images/logo-siramtumbuh-light.svg', false);
+        $response->assertSee('id="portfolio-focus-modal"', false);
+        $response->assertSee('data-portfolio-trigger', false);
         $response->assertSee('Lihat di Instagram');
         $response->assertSee('Tonton di TikTok');
     }
@@ -521,6 +523,20 @@ class CustomerWebTest extends TestCase
             ->assertSessionHasErrors('email');
 
         $this->assertNull(session('customer_token'));
+    }
+
+    public function test_media_url_remaps_dead_unsplash_seed_images(): void
+    {
+        $client = app(\App\Services\SiramApiClient::class);
+
+        $this->assertSame(
+            'https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=600&auto=format&fit=crop',
+            $client->mediaUrl('https://images.unsplash.com/photo-1558904541-efa843a96f0f?q=80&w=600&auto=format&fit=crop')
+        );
+        $this->assertSame(
+            'https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=1000&auto=format&fit=crop',
+            $client->mediaUrl('https://images.unsplash.com/photo-1507484467459-0c84bc222237?q=80&w=1000&auto=format&fit=crop')
+        );
     }
 
     public function test_catalog_sorting_orders_packages_by_price_ascending(): void

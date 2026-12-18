@@ -11,29 +11,34 @@ class HomeController extends Controller
     // shortcut: static portfolio links override GET /api/testimonials; switch back to API once backend testimonials store these URLs
     private const PORTFOLIO_LINKS = [
         [
-            'title'     => 'Dokumentasi Taman Tropis Mitra Rizki #1',
-            'ig_url'    => 'https://www.instagram.com/reel/Dgo8PaaSwik/?gwpx=bmgxMnZ3Yng4MHF4',
-            'embed_url' => 'https://www.instagram.com/reel/Dgo8PaaSwik/embed/',
+            'title'         => 'Dokumentasi Taman Tropis Mitra Rizki #1',
+            'ig_url'        => 'https://www.instagram.com/reel/Dgo8PaaSwik/?gwpx=bmgxMnZ3Yng4MHF4',
+            'embed_url'     => 'https://www.instagram.com/reel/Dgo8PaaSwik/embed/',
+            'thumbnail_url' => 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=600&auto=format&fit=crop',
         ],
         [
-            'title'     => 'Dokumentasi Taman Tropis Mitra Rizki #2',
-            'ig_url'    => 'https://www.instagram.com/reel/Dg7iCJFSaiZ/?knvt=MW9qNzYxbmxudTh0bQ==',
-            'embed_url' => 'https://www.instagram.com/reel/Dg7iCJFSaiZ/embed/',
+            'title'         => 'Dokumentasi Taman Tropis Mitra Rizki #2',
+            'ig_url'        => 'https://www.instagram.com/reel/Dg7iCJFSaiZ/?knvt=MW9qNzYxbmxudTh0bQ==',
+            'embed_url'     => 'https://www.instagram.com/reel/Dg7iCJFSaiZ/embed/',
+            'thumbnail_url' => 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=600&auto=format&fit=crop',
         ],
         [
-            'title'     => 'Hasil Pengerjaan Lanskap Mitra Rizki #1',
-            'ig_url'    => 'https://vt.tiktok.com/ZSGxSnvQ4/',
-            'embed_url' => 'https://www.tiktok.com/player/v1/7718373259745479942?music_info=1&description=1',
+            'title'         => 'Hasil Pengerjaan Lanskap Mitra Rizki #1',
+            'ig_url'        => 'https://vt.tiktok.com/ZSGxSnvQ4/',
+            'embed_url'     => 'https://www.tiktok.com/player/v1/7718373259745479942?music_info=1&description=1',
+            'thumbnail_url' => 'https://images.unsplash.com/photo-1592150621744-aca64f48394a?q=80&w=600&auto=format&fit=crop',
         ],
         [
-            'title'     => 'Hasil Pengerjaan Lanskap Mitra Rizki #2',
-            'ig_url'    => 'https://vt.tiktok.com/ZSGxAXjQC/',
-            'embed_url' => 'https://www.tiktok.com/player/v1/7719507271113346325?music_info=1&description=1',
+            'title'         => 'Hasil Pengerjaan Lanskap Mitra Rizki #2',
+            'ig_url'        => 'https://vt.tiktok.com/ZSGxAXjQC/',
+            'embed_url'     => 'https://www.tiktok.com/player/v1/7719507271113346325?music_info=1&description=1',
+            'thumbnail_url' => 'https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=600&auto=format&fit=crop',
         ],
         [
-            'title'     => 'Hasil Pengerjaan Lanskap Mitra Rizki #3',
-            'ig_url'    => 'https://vt.tiktok.com/ZSGxAV1EA/',
-            'embed_url' => 'https://www.tiktok.com/player/v1/7719407178183904532?music_info=1&description=1',
+            'title'         => 'Hasil Pengerjaan Lanskap Mitra Rizki #3',
+            'ig_url'        => 'https://vt.tiktok.com/ZSGxAV1EA/',
+            'embed_url'     => 'https://www.tiktok.com/player/v1/7719407178183904532?music_info=1&description=1',
+            'thumbnail_url' => 'https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=600&auto=format&fit=crop',
         ],
     ];
 

@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-siramtumbuh.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-siramtumbuh.svg') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-[#F7F8F4] text-[#26332C] antialiased">
@@ -22,7 +22,7 @@
     <header class="sticky top-0 z-40 border-b border-[#E2E5DC] bg-white/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center group" aria-label="Siram Tumbuh — Mitra Rizki">
-                <img src="{{ asset('images/logo-siramtumbuh.svg') }}" alt="Siram Tumbuh — by Mitra Rizky" class="h-11 w-auto transition-opacity group-hover:opacity-90">
+                <img src="{{ asset('images/logo-siramtumbuh.svg') }}?v=2" alt="Siram Tumbuh — by Mitra Rizky" class="h-12 w-auto transition-opacity group-hover:opacity-90">
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -126,7 +126,7 @@
     <footer class="mt-20 border-t border-[#E2E5DC] bg-[#244B3A] text-[#E6ECE8]">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 lg:px-8">
             <div class="md:col-span-5">
-                <img src="{{ asset('images/logo-siramtumbuh-light.svg') }}" alt="Siram Tumbuh — by Mitra Rizky" class="h-12 w-auto">
+                <img src="{{ asset('images/logo-siramtumbuh-light.svg') }}?v=2" alt="Siram Tumbuh — by Mitra Rizky" class="h-14 w-auto">
                 <p class="mt-3 max-w-md text-sm leading-relaxed text-[#C5D4CB]">
                     Studio lanskap &amp; jasa pembuatan taman tropis profesional di Pontianak, Kalimantan Barat. Merancang ruang hijau adaptif iklim khatulistiwa dan lahan gambut dengan estimasi transparan.
                 </p>

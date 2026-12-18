@@ -45,6 +45,7 @@ Route::post('/spk/export-pdf', [SpkController::class, 'exportPdf'])->middleware(
 // Autentikasi Pelanggan
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
+Route::post('/login/google', [AuthController::class, 'loginWithGoogle'])->middleware('throttle:10,1')->name('login.google');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

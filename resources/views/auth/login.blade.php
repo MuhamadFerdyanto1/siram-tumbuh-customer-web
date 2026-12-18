@@ -28,6 +28,8 @@
                 </div>
             </form>
 
+            @include('auth._google_button', ['buttonText' => 'signin_with'])
+
             <p class="mt-6 border-t border-[#E2E5DC] pt-5 text-center text-sm text-[#5A6860]">
                 Belum punya akun?
                 <a href="{{ route('register') }}" class="font-semibold text-[#B45309] hover:underline">Daftar sekarang</a>

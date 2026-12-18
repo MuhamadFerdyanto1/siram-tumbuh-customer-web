@@ -255,6 +255,11 @@
                         <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#3E6250]">Portofolio Aktual &middot; Instagram &amp; TikTok</p>
                         <h2 id="testi-heading" class="mt-1 font-heading text-2xl font-semibold text-[#26332C] sm:text-3xl">Hasil Pengerjaan Mitra Rizki</h2>
                     </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <a href="https://www.instagram.com/mitra_rizki?evlk=MW44dm5zaTdyY2pxaw==" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#E2E5DC] bg-white px-3.5 py-1.5 text-[#244B3A] transition-colors hover:border-[#8FAE91] hover:bg-[#ECF2EE]">Instagram @mitra_rizki &#8599;</a>
+                        <a href="https://www.tiktok.com/@tukang_taman_pontianak?_r=1&amp;_t=ZS-9CJevi2vOho" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#E2E5DC] bg-white px-3.5 py-1.5 text-[#244B3A] transition-colors hover:border-[#8FAE91] hover:bg-[#ECF2EE]">TikTok @tukang_taman_pontianak &#8599;</a>
+                        <a href="https://wa.me/62895618164691" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#244B3A] px-3.5 py-1.5 text-white transition-colors hover:bg-[#1A382B]">WhatsApp +62 895-6181-64691 &#8599;</a>
+                    </div>
                 </div>
                 <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($testimonials as $testi)

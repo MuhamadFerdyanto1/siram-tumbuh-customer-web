@@ -56,6 +56,10 @@ class CustomerWebTest extends TestCase
         $response->assertSee('https://www.tiktok.com/player/v1/7718373259745479942?music_info=1&amp;description=1', false);
         $response->assertSee('https://www.tiktok.com/player/v1/7719507271113346325?music_info=1&amp;description=1', false);
         $response->assertSee('https://www.tiktok.com/player/v1/7719407178183904532?music_info=1&amp;description=1', false);
+        $response->assertSee('https://www.instagram.com/mitra_rizki?evlk=MW44dm5zaTdyY2pxaw==', false);
+        $response->assertSee('https://wa.me/62895618164691', false);
+        $response->assertSee('+62 895-6181-64691');
+        $response->assertSee('https://www.tiktok.com/@tukang_taman_pontianak?_r=1&amp;_t=ZS-9CJevi2vOho', false);
         $response->assertSee('Lihat di Instagram');
         $response->assertSee('Tonton di TikTok');
     }
@@ -466,6 +470,55 @@ class CustomerWebTest extends TestCase
 
         $this->post('/login', ['email' => 'rate@example.com', 'password' => 'wrongpass'])
             ->assertStatus(429);
+    }
+
+    public function test_google_login_exchanges_id_token_and_authenticates_customer(): void
+    {
+        config()->set('siram.google_client_id', 'test-google-client-id.apps.googleusercontent.com');
+
+        Http::fake([
+            '*/api/auth/google*' => Http::response(['data' => [
+                'user'  => [
+                    'id'    => 7,
+                    'name'  => 'Rina Pontianak',
+                    'email' => 'rina@gmail.com',
+                    'role'  => 'client',
+                ],
+                'token' => 'signed-google-token',
+            ]], 200),
+        ]);
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('test-google-client-id.apps.googleusercontent.com')
+            ->assertSee('https://accounts.google.com/gsi/client', false);
+
+        $response = $this->post('/login/google', [
+            'credential' => 'fake-google-id-token-jwt',
+        ]);
+
+        $response->assertRedirect('/dashboard');
+        $this->assertSame('rina@gmail.com', session('customer_user.email'));
+        $this->assertSame('signed-google-token', session('customer_token'));
+        Http::assertSent(fn($req) => str_contains($req->url(), '/auth/google') && $req['id_token'] === 'fake-google-id-token-jwt');
+    }
+
+    public function test_google_login_rejects_invalid_token_from_backend(): void
+    {
+        config()->set('siram.google_client_id', 'test-google-client-id.apps.googleusercontent.com');
+
+        Http::fake([
+            '*/api/auth/google*' => Http::response([
+                'success' => false,
+                'message' => 'Google ID Token tidak valid',
+            ], 401),
+        ]);
+
+        $this->post('/login/google', ['credential' => 'bad-token'])
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('email');
+
+        $this->assertNull(session('customer_token'));
     }
 
     public function test_catalog_sorting_orders_packages_by_price_ascending(): void

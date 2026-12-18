@@ -56,6 +56,8 @@
                 </div>
             </form>
 
+            @include('auth._google_button', ['buttonText' => 'signup_with'])
+
             <p class="mt-6 border-t border-[#E2E5DC] pt-5 text-center text-sm text-[#5A6860]">
                 Sudah punya akun?
                 <a href="{{ route('login') }}" class="font-semibold text-[#244B3A] hover:underline">Masuk di sini</a>

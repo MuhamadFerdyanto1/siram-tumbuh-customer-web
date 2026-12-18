@@ -49,6 +49,38 @@ class AuthController extends Controller
             ->with('success', 'Selamat datang kembali, ' . ($res['data']['user']['name'] ?? 'Pelanggan') . '!');
     }
 
+    public function loginWithGoogle(Request $request)
+    {
+        if (trim((string) config('siram.google_client_id', '')) === '') {
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Login Google belum dikonfigurasi pada server.']);
+        }
+
+        $validated = $request->validate([
+            'credential' => ['required', 'string', 'max:4096'],
+        ], [
+            'credential.required' => 'Token autentikasi Google tidak ditemukan.',
+        ]);
+
+        $res = $this->api->post('auth/google', [
+            'id_token' => trim($validated['credential']),
+        ]);
+
+        if (!$res['ok'] || empty($res['data']['user']) || empty($res['data']['token'])) {
+            return redirect()->route('login')
+                ->withErrors(['email' => $res['message'] ?: 'Gagal masuk dengan akun Google. Silakan coba lagi.']);
+        }
+
+        $request->session()->regenerate();
+        session([
+            'customer_user'  => $res['data']['user'],
+            'customer_token' => $res['data']['token'],
+        ]);
+
+        return redirect()->intended(route('dashboard'))
+            ->with('success', 'Selamat datang, ' . ($res['data']['user']['name'] ?? 'Pelanggan') . '!');
+    }
+
     public function showRegister()
     {
         if (session()->has('customer_user')) {

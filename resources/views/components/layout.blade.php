@@ -138,6 +138,20 @@
                     Studio lanskap &amp; jasa pembuatan taman tropis profesional di Pontianak, Kalimantan Barat. Merancang ruang hijau adaptif iklim khatulistiwa dan lahan gambut dengan estimasi transparan.
                 </p>
                 <p class="mt-4 text-xs text-[#9BB3A6]">Pontianak &amp; Kubu Raya, Kalimantan Barat</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <a href="https://wa.me/62895618164691" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
+                        <span>WhatsApp</span>
+                        <span class="font-normal text-[#D9C5A1]">+62 895-6181-64691</span>
+                    </a>
+                    <a href="https://www.instagram.com/mitra_rizki?evlk=MW44dm5zaTdyY2pxaw==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
+                        <span>Instagram</span>
+                        <span class="font-normal text-[#D9C5A1]">@mitra_rizki</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@tukang_taman_pontianak?_r=1&amp;_t=ZS-9CJevi2vOho" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
+                        <span>TikTok</span>
+                        <span class="font-normal text-[#D9C5A1]">@tukang_taman_pontianak</span>
+                    </a>
+                </div>
             </div>
             <div class="md:col-span-3">
                 <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#D9C5A1]">Eksplorasi</p>

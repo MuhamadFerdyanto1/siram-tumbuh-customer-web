@@ -60,6 +60,8 @@ class CustomerWebTest extends TestCase
         $response->assertSee('https://wa.me/62895618164691', false);
         $response->assertSee('+62 895-6181-64691');
         $response->assertSee('https://www.tiktok.com/@tukang_taman_pontianak?_r=1&amp;_t=ZS-9CJevi2vOho', false);
+        $response->assertSee('images/logo-siramtumbuh.svg', false);
+        $response->assertSee('images/logo-siramtumbuh-light.svg', false);
         $response->assertSee('Lihat di Instagram');
         $response->assertSee('Tonton di TikTok');
     }

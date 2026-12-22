@@ -315,7 +315,7 @@
                                         <button
                                             type="button"
                                             data-portfolio-trigger
-                                            data-embed-url="{{ $focusUrl }}"
+                                            data-embed-url="{{ $focusUrl ?? $embedUrl }}"
                                             data-social-url="{{ $socialUrl }}"
                                             data-title="{{ $testi['title'] ?? 'Video Portofolio Mitra Rizki' }}"
                                             data-platform="{{ $platformLabel }}"
